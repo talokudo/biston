@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prova Básica</title>
+  <style>
+    :root {
+      --roxo-escuro:    #d2c6ff;     /* fundo principal */
+      --roxo-medium:    #1a1335;     /* fundos secundários */
+      --roxo-claro:     #4a3b6b;     /* bordas e detalhes */
+      --violeta:        #7c5fff;     /* principal de destaque / botões */
+      --violeta-escuro: #5a3fd1;     /* hover / pressionado */
+      --violeta-claro:  #a78bff;     /* usado em alguns textos */
+      --lavanda:        #d5c4ff;     /* textos claros, detalhes suaves */
+      --borda-mistica:  #9f7aea;     /* bordas principais */
+      --sombra-roxa:    rgba(124, 95, 255, 0.35);
+      --texto-claro:    #e9e1ff;
+      --texto-medio:    #c4b5f7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--roxo-escuro) url('https://i.ytimg.com/vi/nPgB0jV-SeA/maxresdefault.jpg') center/cover no-repeat fixed;
+      color: var(--texto-claro);
+      background-blend-mode: multiply;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(25, 18, 60, 0.84);
+      border: 2px solid var(--borda-mistica);
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      padding: 35px 30px;
+      backdrop-filter: blur(4px);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--violeta-claro);
+      margin-bottom: 1.3em;
+      letter-spacing: 1.2px;
+    }
+
+    h1 { font-size: 2.6rem; margin-bottom: 0.6em; }
+
+    input, button, select {
+      width: 100%;
+      padding: 14px 18px;
+      margin: 12px 0;
+      border: 2px solid var(--roxo-claro);
+      border-radius: 10px;
+      background: rgba(20, 15, 45, 0.8);
+      color: var(--texto-claro);
+      font-size: 1.1rem;
+      font-family: Arial, Helvetica, sans-serif;
+      transition: all 0.25s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--violeta);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--violeta), var(--violeta-escuro));
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      background: linear-gradient(135deg, var(--violeta-claro), var(--violeta));
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .pergunta {
+      margin: 30px 0;
+      padding: 25px;
+      background: rgba(35, 28, 70, 0.55);
+      border-radius: 14px;
+      border: 1px solid var(--roxo-claro);
+    }
+
+    .pergunta h3 {
+      color: var(--lavanda);
+      margin-bottom: 1.2em;
+      font-size: 1.35rem;
+      line-height: 1.45;
+    }
+
+    .opcao {
+      display: block;
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: rgba(50, 40, 90, 0.45);
+      border: 2px solid var(--roxo-claro);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .opcao:hover {
+      background: rgba(70, 55, 120, 0.65);
+      border-color: var(--violeta);
+    }
+
+    .opcao.selecionada {
+      background: rgba(124, 95, 255, 0.28);
+      border-color: var(--violeta-claro);
+    }
+
+    .progresso {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 1.2rem;
+      color: var(--texto-medio);
+    }
+
+    .resultado {
+      text-align: center;
+      font-size: 1.4rem;
+      line-height: 1.6;
+      margin: 30px 0;
+      color: var(--lavanda);
+    }
+
+    /* Ranks sem glow */
+    .rank-lendario   { color: #d0bfff; }
+    .rank-epico      { color: #b79fff; }
+    .rank-aventureiro{ color: #a78bff; }
+    .rank-aprendiz   { color: #c4b5f7; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TELA 1 - LOGIN -->
+  <div id="login" class="screen active">
+    <h1>Prova</h1>
+    <h2>Avaliação de Informática Básica</h2>
+
+    <input type="text" id="nome" placeholder="Seu nome completo..." autocomplete="off" autofocus>
+    <input type="text" id="turma" placeholder="Turma / Módulo (ex: TI Noturno 2025)" autocomplete="off">
+    
+    <button onclick="entrarProva()">Iniciar Avaliação</button>
+  </div>
+
+  <!-- TELA 2 - PROVA -->
+  <div id="quiz" class="screen">
+    <h2 id="titulo-prova">Prova de Informática Básica</h2>
+    <div class="progresso">Questão <span id="numero">1</span> de <span id="total"></span></div>
+
+    <div id="perguntas-container"></div>
+
+    <button id="btn-proximo" onclick="proximaPergunta()" disabled>Próxima Questão</button>
+  </div>
+
+  <!-- TELA 3 - RESULTADO -->
+  <div id="resultado" class="screen">
+    <h1>Resultado da Avaliação</h1>
+    <div class="resultado" id="mensagem-final"></div>
+    <button onclick="reiniciar()">Refazer a Prova</button>
+  </div>
+
+</div>
+
+<script>
+const quiz = [
+  {
+    pergunta: "Qual é o principal componente responsável pelo processamento de dados em um computador?",
+    opcoes: ["Memória RAM", "Disco rígido (HD/SSD)", "Processador (CPU)", "Placa-mãe"],
+    correta: 2
+  },
+  {
+    pergunta: "Qual é a diferença principal entre HDD e SSD?",
+    opcoes: [
+      "SSD é mais lento, mas mais barato",
+      "HDD usa discos giratórios; SSD usa memória flash (muito mais rápido)",
+      "SSD só serve para sistemas operacionais",
+      "Não há diferença significativa"
+    ],
+    correta: 1
+  }
+  // Adicione aqui as demais perguntas do seu quiz original
+];
+
+let indiceAtual = 0;
+let respostas = [];
+let nomeAluno = "";
+let turmaAluno = "";
+
+function entrarProva() {
+  nomeAluno  = document.getElementById("nome").value.trim()  || "Aluno";
+  turmaAluno = document.getElementById("turma").value.trim() || "Sem turma informada";
+
+  document.getElementById("login").classList.remove("active");
+  document.getElementById("quiz").classList.add("active");
+
+  carregarPergunta();
+}
+
+function carregarPergunta() {
+  const container = document.getElementById("perguntas-container");
+  container.innerHTML = "";
+
+  const q = quiz[indiceAtual];
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = q.pergunta;
+  container.appendChild(titulo);
+
+  q.opcoes.forEach((op, idx) => {
+    const div = document.createElement("div");
+    div.className = "opcao";
+    div.textContent = op;
+    div.onclick = () => selecionarOpcao(idx, div);
+    container.appendChild(div);
+  });
+
+  document.getElementById("numero").textContent = indiceAtual + 1;
+  document.getElementById("total").textContent = quiz.length;
+
+  document.getElementById("btn-proximo").disabled = true;
+}
+
+function selecionarOpcao(indice, elemento) {
+  document.querySelectorAll(".opcao").forEach(el => el.classList.remove("selecionada"));
+  elemento.classList.add("selecionada");
+
+  respostas[indiceAtual] = indice;
+  document.getElementById("btn-proximo").disabled = false;
+}
+
+function proximaPergunta() {
+  indiceAtual++;
+
+  if (indiceAtual >= quiz.length) {
+    mostrarResultado();
+  } else {
+    carregarPergunta();
+  }
+}
+
+function mostrarResultado() {
+  let acertos = 0;
+  respostas.forEach((resp, i) => {
+    if (resp === quiz[i].correta) acertos++;
+  });
+
+  const porcentagem = Math.round((acertos / quiz.length) * 100);
+
+  let rank = "Iniciante";
+  let cor = "rank-aprendiz";
+
+  if (porcentagem >= 90) {
+    rank = "Mestre em TI";
+    cor = "rank-lendario";
+  } else if (porcentagem >= 70) {
+    rank = "Técnico Avançado";
+    cor = "rank-epico";
+  } else if (porcentagem >= 50) {
+    rank = "Desenvolvedor em Formação";
+    cor = "rank-aventureiro";
+  }
+
+  const msg = `
+    <strong>${nomeAluno}</strong> – ${turmaAluno}<br><br>
+    Você acertou <strong>${acertos}/${quiz.length}</strong> questões<br>
+    (${porcentagem}% de aproveitamento)<br><br>
+    Classificação: <span class="${cor}">${rank}</span>
+  `;
+
+  document.getElementById("mensagem-final").innerHTML = msg;
+
+  document.getElementById("quiz").classList.remove("active");
+  document.getElementById("resultado").classList.add("active");
+}
+
+function reiniciar() {
+  indiceAtual = 0;
+  respostas = [];
+  document.getElementById("resultado").classList.remove("active");
+  document.getElementById("login").classList.add("active");
+
+  document.getElementById("nome").value = "";
+  document.getElementById("turma").value = "";
+}
+</script>
+
+</body>
+</html>

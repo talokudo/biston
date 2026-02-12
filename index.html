@@ -4,19 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Prova Básica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --roxo-escuro:    #d2c6ff;     /* fundo principal */
-      --roxo-medium:    #1a1335;     /* fundos secundários */
-      --roxo-claro:     #4a3b6b;     /* bordas e detalhes */
-      --violeta:        #7c5fff;     /* principal de destaque / botões */
-      --violeta-escuro: #5a3fd1;     /* hover / pressionado */
-      --violeta-claro:  #a78bff;     /* usado em alguns textos */
-      --lavanda:        #d5c4ff;     /* textos claros, detalhes suaves */
-      --borda-mistica:  #9f7aea;     /* bordas principais */
-      --sombra-roxa:    rgba(124, 95, 255, 0.35);
-      --texto-claro:    #e9e1ff;
-      --texto-medio:    #c4b5f7;
+      --primary-dark: #2a1b4e;    /* Fundo principal escuro */
+      --primary-medium: #3e2c6b;  /* Fundos secundários */
+      --primary-light: #5a3fd1;   /* Destaques e botões */
+      --accent: #7c5fff;          /* Acentos vibrantes */
+      --accent-hover: #9f7aea;    /* Hover states */
+      --background: #e9e1ff;      /* Fundo claro para contraste */
+      --text-primary: #d4b9ff;    /* Texto principal */
+      --text-secondary: #d5c4ff;  /* Texto secundário */
+      --border: #4a3b6b;          /* Bordas */
+      --shadow: rgba(42, 27, 78, 0.2); /* Sombras suaves */
+      --gradient: linear-gradient(135deg, var(--primary-light), var(--accent));
     }
 
     * {
@@ -27,10 +28,11 @@
 
     body {
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--roxo-escuro) url('https://i.ytimg.com/vi/nPgB0jV-SeA/maxresdefault.jpg') center/cover no-repeat fixed;
-      color: var(--texto-claro);
-      background-blend-mode: multiply;
+      font-family: 'Poppins', sans-serif;
+      background: var(--background) url('') center/cover no-repeat fixed;
+      color: var(--text-primary);
+      background-blend-mode: soft-light;
+      line-height: 1.6;
     }
 
     .container {
@@ -39,19 +41,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 2rem;
     }
 
     .screen {
       display: none;
       width: 100%;
-      max-width: 680px;
-      background: rgba(25, 18, 60, 0.84);
-      border: 2px solid var(--borda-mistica);
-      border-radius: 14px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-      padding: 35px 30px;
-      backdrop-filter: blur(4px);
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px var(--shadow);
+      padding: 3rem 2.5rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .screen.active {
@@ -60,113 +62,130 @@
 
     h1, h2 {
       text-align: center;
-      color: var(--violeta-claro);
-      margin-bottom: 1.3em;
-      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
     }
 
-    h1 { font-size: 2.6rem; margin-bottom: 0.6em; }
+    h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 0.8rem; }
+
+    h2 { font-size: 1.8rem; font-weight: 500; }
 
     input, button, select {
       width: 100%;
-      padding: 14px 18px;
-      margin: 12px 0;
-      border: 2px solid var(--roxo-claro);
-      border-radius: 10px;
-      background: rgba(20, 15, 45, 0.8);
-      color: var(--texto-claro);
-      font-size: 1.1rem;
-      font-family: Arial, Helvetica, sans-serif;
-      transition: all 0.25s ease;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    input::placeholder, select {
+      color: var(--text-secondary);
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--violeta);
+      box-shadow: 0 0 0 3px rgba(124, 95, 255, 0.2);
     }
 
     button {
-      background: linear-gradient(135deg, var(--violeta), var(--violeta-escuro));
-      color: white;
-      font-weight: bold;
-      border: none;
+      background: var(--gradient);
+      color: var(--text-primary);
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      box-shadow: 0 4px 15px rgba(124, 95, 255, 0.3);
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0.8px;
+      transition: transform 0.2s, box-shadow 0.3s;
     }
 
     button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-      background: linear-gradient(135deg, var(--violeta-claro), var(--violeta));
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(124, 95, 255, 0.4);
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent));
     }
 
     button:disabled {
-      opacity: 0.45;
+      opacity: 0.6;
       cursor: not-allowed;
       transform: none;
       box-shadow: none;
     }
 
     .pergunta {
-      margin: 30px 0;
-      padding: 25px;
-      background: rgba(35, 28, 70, 0.55);
-      border-radius: 14px;
-      border: 1px solid var(--roxo-claro);
+      margin: 2rem 0;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .pergunta h3 {
-      color: var(--lavanda);
-      margin-bottom: 1.2em;
-      font-size: 1.35rem;
-      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.5;
     }
 
     .opcao {
-      display: block;
-      margin: 14px 0;
-      padding: 14px 18px;
-      background: rgba(50, 40, 90, 0.45);
-      border: 2px solid var(--roxo-claro);
-      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      margin: 1rem 0;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
       cursor: pointer;
-      transition: all 0.25s ease;
-      font-family: Arial, Helvetica, sans-serif;
+      transition: all 0.3s ease;
+      font-size: 1rem;
     }
 
     .opcao:hover {
-      background: rgba(70, 55, 120, 0.65);
-      border-color: var(--violeta);
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
     }
 
     .opcao.selecionada {
-      background: rgba(124, 95, 255, 0.28);
-      border-color: var(--violeta-claro);
+      background: rgba(124, 95, 255, 0.2);
+      border-left: 4px solid var(--accent);
     }
 
     .progresso {
       text-align: center;
-      margin: 20px 0;
-      font-size: 1.2rem;
-      color: var(--texto-medio);
+      margin: 1.5rem 0;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
     }
 
     .resultado {
       text-align: center;
-      font-size: 1.4rem;
-      line-height: 1.6;
-      margin: 30px 0;
-      color: var(--lavanda);
+      font-size: 1.3rem;
+      line-height: 1.7;
+      margin: 2rem 0;
+      color: var(--text-primary);
     }
 
-    /* Ranks sem glow */
-    .rank-lendario   { color: #d0bfff; }
-    .rank-epico      { color: #b79fff; }
-    .rank-aventureiro{ color: #a78bff; }
-    .rank-aprendiz   { color: #c4b5f7; }
+    /* Ranks com glow sutil */
+    .rank-lendario   { color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
+    .rank-epico      { color: #ff69b4; text-shadow: 0 0 8px rgba(255, 105, 180, 0.5); }
+    .rank-aventureiro{ color: #00ff7f; text-shadow: 0 0 8px rgba(0, 255, 127, 0.5); }
+    .rank-aprendiz   { color: #87ceeb; text-shadow: 0 0 8px rgba(135, 206, 235, 0.5); }
+
+    /* Animações suaves */
+    .screen {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
@@ -186,7 +205,7 @@
 
   <!-- TELA 2 - PROVA -->
   <div id="quiz" class="screen">
-    <h2 id="titulo-prova">Prova de Informática Básica</h2>
+    <h2 id="titulo-prova">Prova Básica</h2>
     <div class="progresso">Questão <span id="numero">1</span> de <span id="total"></span></div>
 
     <div id="perguntas-container"></div>
